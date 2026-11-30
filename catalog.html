@@ -10,7 +10,7 @@
   <header>
     <nav class="menu-navegacion" aria-label="Navegación principal">
       <div class="logo">Sueldo<span>RD</span></div>
-<ul>
+      <ul>
         <li><a href="index.html">Inicio</a></li>
         <li><a href="about.html">Guía y Tabla</a></li>
         <li><a href="catalog.html" aria-current="page">Catálogo</a></li>
@@ -29,14 +29,12 @@
         Catálogo de 6 escenarios estructurado en <strong>datos.xml</strong>, validado mediante <strong>catalogo.dtd</strong> y transformado con <strong>catalogo.xsl</strong>.
       </p>
 
-      <iframe
-        src="datos.xml"
-        title="Catálogo de escenarios salariales generado desde XML y XSLT"
-        class="visor-xml">
-      </iframe>
+      <div id="catalogo-contenedor" class="visor-xml" aria-live="polite">
+        <p>Cargando escenarios salariales...</p>
+      </div>
 
       <p class="nota-aviso">
-        Si tu navegador muestra el código XML en bruto al abrir el archivo local, pruébalo desde un servidor local (como Live Server) o directamente en GitHub Pages. También puedes <a href="datos.xml">abrir datos.xml directamente</a>.
+        Puedes revisar los archivos fuente directamente en <a href="datos.xml">datos.xml</a>, <a href="catalogo.xsl">catalogo.xsl</a> y <a href="catalogo.dtd">catalogo.dtd</a>.
       </p>
     </section>
   </main>
@@ -44,5 +42,76 @@
   <footer>
     <p>Proyecto Final — Diseño de Páginas y Aplicaciones Web I | UCATEBA</p>
   </footer>
+
+  <script>
+    (async function cargarCatalogoXML() {
+      const contenedor = document.getElementById("catalogo-contenedor");
+
+      const obtenerTexto = (nodo, etiqueta) => {
+        const el = nodo.querySelector(etiqueta);
+        return el ? el.textContent.trim() : "";
+      };
+
+      const renderizarFallbackXML = (xmlDoc) => {
+        const escenarios = Array.from(xmlDoc.querySelectorAll("escenario"));
+        if (!escenarios.length) {
+          contenedor.innerHTML = "<p>No se encontraron escenarios en datos.xml.</p>";
+          return;
+        }
+
+        const tarjetas = escenarios.map((esc) => `
+          <article class="tarjeta-rango">
+            <p class="ayuda-campo">${obtenerTexto(esc, "categoria")}</p>
+            <h3>${obtenerTexto(esc, "titulo")}</h3>
+            <p class="neto-destacado"><strong>Referencia:</strong> ${obtenerTexto(esc, "salarioReferencial")}</p>
+            <p>${obtenerTexto(esc, "resumen")}</p>
+            <p class="nota-aviso"><strong>Utilidad:</strong> ${obtenerTexto(esc, "impacto")}</p>
+          </article>
+        `).join("");
+
+        contenedor.innerHTML = `<div class="grid-rangos">${tarjetas}</div>`;
+      };
+
+      try {
+        const [xmlRes, xslRes] = await Promise.all([
+          fetch("datos.xml"),
+          fetch("catalogo.xsl")
+        ]);
+
+        if (!xmlRes.ok || !xslRes.ok) {
+          throw new Error("No se pudieron cargar datos.xml o catalogo.xsl");
+        }
+
+        const [xmlTexto, xslTexto] = await Promise.all([
+          xmlRes.text(),
+          xslRes.text()
+        ]);
+
+        const parser = new DOMParser();
+        const xmlDoc = parser.parseFromString(xmlTexto, "application/xml");
+        const xslDoc = parser.parseFromString(xslTexto, "application/xml");
+
+        if (typeof XSLTProcessor !== "undefined") {
+          const processor = new XSLTProcessor();
+          processor.importStylesheet(xslDoc);
+          const fragmento = processor.transformToFragment(xmlDoc, document);
+
+          if (fragmento && fragmento.childNodes.length > 0) {
+            contenedor.innerHTML = "";
+            contenedor.appendChild(fragmento);
+            return;
+          }
+        }
+
+        renderizarFallbackXML(xmlDoc);
+      } catch (error) {
+        contenedor.innerHTML = `
+          <p class="nota-aviso">
+            No fue posible cargar el catálogo automáticamente. Abre el proyecto en un servidor local o en GitHub Pages, o consulta <a href="datos.xml">datos.xml</a>.
+          </p>
+        `;
+      }
+    })();
+  </script>
 </body>
 </html>
