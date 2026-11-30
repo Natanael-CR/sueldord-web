@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SueldoRD | Guía de Sueldo Neto y Descuentos en RD</title>
+  <title>SueldoRD | Calculadora de Sueldo Neto y Descuentos en RD</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -24,44 +24,53 @@
 
   <main>
     <section class="hero" aria-labelledby="titulo-inicio">
-      <h1 id="titulo-inicio">Guía de Sueldo Neto y Descuentos en República Dominicana</h1>
+      <h1 id="titulo-inicio">Calculadora de Sueldo Neto en República Dominicana</h1>
       <p>
-        Conoce de forma rápida y clara cómo se distribuye un salario formal en República Dominicana entre los aportes a la Seguridad Social (AFP y ARS) y el monto neto estimado que recibe el trabajador.
+        Escribe tu salario bruto mensual para calcular al instante los aportes estimados de AFP y ARS/SFS y ver tu sueldo neto aproximado.
       </p>
 
-      <div class="caja-info">
-        <h2>¿Por qué importa conocer tu sueldo neto?</h2>
-        <p>
-          Al aceptar una oferta de empleo o negociar un salario en el país, el monto acordado suele expresarse en <strong>salario bruto</strong>. Comprender las deducciones obligatorias permite planificar mejor tus finanzas personales desde el primer día.
-        </p>
-      </div>
+      <!-- Formulario de cálculo automático -->
+      <form id="form-sueldo" class="formulario-contacto" novalidate>
+        <div class="campo">
+          <label for="salario-bruto">Salario bruto mensual (RD$)</label>
+          <input
+            type="number"
+            id="salario-bruto"
+            name="salarioBruto"
+            min="0"
+            step="0.01"
+            placeholder="Ej. 35000"
+            required
+          >
+          <small id="mensaje-error" class="ayuda-campo" aria-live="polite"></small>
+        </div>
 
-      <h2>Ejemplos rápidos por rango salarial</h2>
-      <div class="grid-rangos">
+        <button type="submit" class="btn-principal">Calcular ahora</button>
+      </form>
+
+      <!-- Resultados en tiempo real -->
+      <div class="grid-rangos" aria-live="polite">
         <article class="tarjeta-rango">
-          <h3>Salario de RD$ 25,000</h3>
-          <p><strong>AFP (2.87% est.):</strong> RD$ 717.50</p>
-          <p><strong>ARS (3.04% est.):</strong> RD$ 760.00</p>
-          <p class="neto-destacado"><strong>Neto mensual aprox.:</strong> RD$ 23,522.50</p>
+          <h3>AFP (2.87% est.)</h3>
+          <p id="res-afp">RD$ 0.00</p>
+          <p class="ayuda-campo">Aporte estimado a pensión</p>
         </article>
 
         <article class="tarjeta-rango">
-          <h3>Salario de RD$ 35,000</h3>
-          <p><strong>AFP (2.87% est.):</strong> RD$ 1,004.50</p>
-          <p><strong>ARS (3.04% est.):</strong> RD$ 1,064.00</p>
-          <p class="neto-destacado"><strong>Neto mensual aprox.:</strong> RD$ 32,931.50</p>
+          <h3>ARS / SFS (3.04% est.)</h3>
+          <p id="res-ars">RD$ 0.00</p>
+          <p class="ayuda-campo">Aporte estimado a salud</p>
         </article>
 
         <article class="tarjeta-rango">
-          <h3>Salario de RD$ 50,000</h3>
-          <p><strong>AFP (2.87% est.):</strong> RD$ 1,435.00</p>
-          <p><strong>ARS (3.04% est.):</strong> RD$ 1,520.00</p>
-          <p class="neto-destacado"><strong>Neto mensual aprox.:</strong> RD$ 47,045.00</p>
+          <h3>Sueldo Neto Estimado</h3>
+          <p id="res-neto" class="neto-destacado">RD$ 0.00</p>
+          <p class="ayuda-campo">Total aproximado tras AFP y ARS</p>
         </article>
       </div>
 
       <p class="nota-aviso">
-        Nota: Los valores mostrados son estimaciones orientativas basadas en los porcentajes habituales de aporte del trabajador a AFP y SFS/ARS. No incluyen retenciones de ISR, comisiones, horas extras ni topes salariales vigentes.
+        Estimación orientativa con fines informativos. No incluye retenciones de ISR, topes cotizables, comisiones ni horas extras.
       </p>
     </section>
   </main>
@@ -69,5 +78,65 @@
   <footer>
     <p>Proyecto Final — Diseño de Páginas y Aplicaciones Web I | UCATEBA</p>
   </footer>
+
+  <script>
+    const inputSalario = document.getElementById("salario-bruto");
+    const formSueldo = document.getElementById("form-sueldo");
+    const mensajeError = document.getElementById("mensaje-error");
+    const resAfp = document.getElementById("res-afp");
+    const resArs = document.getElementById("res-ars");
+    const resNeto = document.getElementById("res-neto");
+
+    const TASA_AFP = 0.0287;
+    const TASA_ARS = 0.0304;
+
+    function formatearRD(monto) {
+      return "RD$ " + monto.toLocaleString("es-DO", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function actualizarCalculo() {
+      const texto = inputSalario.value.trim();
+
+      if (texto === "") {
+        mensajeError.textContent = "";
+        resAfp.textContent = "RD$ 0.00";
+        resArs.textContent = "RD$ 0.00";
+        resNeto.textContent = "RD$ 0.00";
+        return;
+      }
+
+      const bruto = parseFloat(texto);
+
+      if (isNaN(bruto) || bruto < 0) {
+        mensajeError.textContent = "Ingresa un monto válido mayor o igual a 0.";
+        resAfp.textContent = "RD$ 0.00";
+        resArs.textContent = "RD$ 0.00";
+        resNeto.textContent = "RD$ 0.00";
+        return;
+      }
+
+      mensajeError.textContent = "";
+
+      const afp = bruto * TASA_AFP;
+      const ars = bruto * TASA_ARS;
+      const neto = bruto - afp - ars;
+
+      resAfp.textContent = formatearRD(afp);
+      resArs.textContent = formatearRD(ars);
+      resNeto.textContent = formatearRD(neto);
+    }
+
+    // Calcula mientras el usuario escribe o cambia el número
+    inputSalario.addEventListener("input", actualizarCalculo);
+
+    // Evita que la página se recargue al pulsar el botón y recalcula
+    formSueldo.addEventListener("submit", function (evento) {
+      evento.preventDefault();
+      actualizarCalculo();
+    });
+  </script>
 </body>
 </html>
