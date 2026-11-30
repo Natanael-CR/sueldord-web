@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="catalogo.xsl"?>
+<!DOCTYPE catalogo SYSTEM "catalogo.dtd">
+<catalogo>
+  <escenario id="E01">
+    <titulo>Primer Empleo Formal</titulo>
+    <categoria>Entrada al mercado laboral</categoria>
+    <salarioReferencial>RD$ 20,000.00</salarioReferencial>
+    <resumen>Escenario base para quien inicia su primer contrato formal y recibe sus primeros descuentos de seguridad social.</resumen>
+    <impacto>Permite anticipar el neto mensual antes de comprometer gastos fijos.</impacto>
+  </escenario>
+
+  <escenario id="E02">
+    <titulo>Salario Operativo o Comercio</titulo>
+    <categoria>Sector servicios y tiendas</categoria>
+    <salarioReferencial>RD$ 25,000.00</salarioReferencial>
+    <resumen>Referencia común en puestos de atención, ventas y apoyo operativo con aportes estándar de AFP y ARS.</resumen>
+    <impacto>Facilita calcular cuánto queda disponible para transporte, comida y ahorro.</impacto>
+  </escenario>
+
+  <escenario id="E03">
+    <titulo>Perfil Técnico Intermedio</titulo>
+    <categoria>Soporte, administración y técnicos</categoria>
+    <salarioReferencial>RD$ 35,000.00</salarioReferencial>
+    <resumen>Escenario habitual para roles técnicos o administrativos con deducciones proporcionales de seguridad social.</resumen>
+    <impacto>Ayuda a presupuestar metas mensuales y fondos de emergencia.</impacto>
+  </escenario>
+
+  <escenario id="E04">
+    <titulo>Perfil Especializado o Supervisión</titulo>
+    <categoria>Coordinación y áreas especializadas</categoria>
+    <salarioReferencial>RD$ 50,000.00</salarioReferencial>
+    <resumen>Muestra el comportamiento de los aportes de AFP y ARS en niveles de mayor responsabilidad salarial.</resumen>
+    <impacto>Sirve como guía inicial para comparar ofertas de empleo en el país.</impacto>
+  </escenario>
+
+  <escenario id="E05">
+    <titulo>Pago Quincenal Estimado</titulo>
+    <categoria>Frecuencia de nómina</categoria>
+    <salarioReferencial>RD$ 17,500.00 por quincena</salarioReferencial>
+    <resumen>Representa la división quincenal de un salario mensual de RD$ 35,000.00 para organizar pagos por fecha.</resumen>
+    <impacto>Evita confusiones al planificar cuotas o pagos que caen a mitad o fin de mes.</impacto>
+  </escenario>
+
+  <escenario id="E06">
+    <titulo>Salario Profesional Avanzado</titulo>
+    <categoria>Especialistas y mandos medios</categoria>
+    <salarioReferencial>RD$ 75,000.00</salarioReferencial>
+    <resumen>Escenario de referencia para perfiles con mayor experiencia, manteniendo el foco educativo sobre AFP y ARS.</resumen>
+    <impacto>Orienta sobre la diferencia entre ingreso bruto acordado y recepción neta estimada.</impacto>
+  </escenario>
+</catalogo>

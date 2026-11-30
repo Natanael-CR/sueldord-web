@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SueldoRD | Contacto y Consultas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav class="menu-navegacion" aria-label="Navegación principal">
+      <div class="logo">Sueldo<span>RD</span></div>
+<ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="about.html">Guía y Tabla</a></li>
+        <li><a href="catalog.html">Catálogo</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="beneficios.html">Beneficios</a></li>
+        <li><a href="metodologia.html">Metodología</a></li>
+        <li><a href="contact.html" aria-current="page">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="titulo-contacto">
+      <h1 id="titulo-contacto">Contacto y Sugerencias</h1>
+      <p>
+        ¿Tienes alguna duda sobre la guía de sueldos, sugerencias de nuevos rangos o deseas enviar una consulta? Completa el formulario a continuación.
+      </p>
+
+      <form class="formulario-contacto" action="#" method="post">
+        <div class="campo">
+          <label for="nombre">Nombre completo *</label>
+          <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            placeholder="Ej. Natanael Cuello"
+            minlength="3"
+            maxlength="80"
+            pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ ]+"
+            title="Ingresa tu nombre usando solo letras y espacios (mínimo 3 caracteres)."
+            required
+          >
+          <small class="ayuda-campo">Obligatorio. Mínimo 3 letras.</small>
+        </div>
+
+        <div class="campo">
+          <label for="correo">Correo electrónico *</label>
+          <input
+            type="email"
+            id="correo"
+            name="correo"
+            placeholder="Ej. correo@ejemplo.com"
+            title="Ingresa una dirección de correo electrónico válida."
+            required
+          >
+          <small class="ayuda-campo">Obligatorio. Debe tener un formato de correo válido.</small>
+        </div>
+
+        <div class="campo">
+          <label for="motivo">Motivo de consulta *</label>
+          <select id="motivo" name="motivo" required>
+            <option value="" selected disabled>Selecciona una opción</option>
+            <option value="consulta-calculo">Consulta sobre cálculo salarial</option>
+            <option value="sugerencia-rango">Sugerencia de nuevo rango o tabla</option>
+            <option value="alianza-anuncios">Anuncios o colaboración</option>
+            <option value="otro">Otro tema</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="mensaje">Mensaje *</label>
+          <textarea
+            id="mensaje"
+            name="mensaje"
+            rows="5"
+            minlength="15"
+            maxlength="600"
+            placeholder="Escribe aquí tu consulta o comentario (mínimo 15 caracteres)..."
+            title="Escribe un mensaje de al menos 15 caracteres."
+            required
+          ></textarea>
+          <small class="ayuda-campo">Obligatorio. Entre 15 y 600 caracteres.</small>
+        </div>
+
+        <div class="campo">
+          <label>
+            <input type="checkbox" name="confirmacion" required>
+            Confirmo que la información ingresada es correcta para fines de contacto.
+          </label>
+        </div>
+
+        <button type="submit" class="btn-principal">Enviar mensaje</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Proyecto Final — Diseño de Páginas y Aplicaciones Web I | UCATEBA</p>
+  </footer>
+</body>
+</html>

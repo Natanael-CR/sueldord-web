@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SueldoRD | Catálogo de Escenarios (XML / XSLT)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav class="menu-navegacion" aria-label="Navegación principal">
+      <div class="logo">Sueldo<span>RD</span></div>
+<ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="about.html">Guía y Tabla</a></li>
+        <li><a href="catalog.html" aria-current="page">Catálogo</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="beneficios.html">Beneficios</a></li>
+        <li><a href="metodologia.html">Metodología</a></li>
+        <li><a href="contact.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="titulo-catalogo">
+      <h1 id="titulo-catalogo">Catálogo de Escenarios Salariales en RD</h1>
+      <p>
+        Catálogo de 6 escenarios estructurado en <strong>datos.xml</strong>, validado mediante <strong>catalogo.dtd</strong> y transformado con <strong>catalogo.xsl</strong>.
+      </p>
+
+      <iframe
+        src="datos.xml"
+        title="Catálogo de escenarios salariales generado desde XML y XSLT"
+        class="visor-xml">
+      </iframe>
+
+      <p class="nota-aviso">
+        Si tu navegador muestra el código XML en bruto al abrir el archivo local, pruébalo desde un servidor local (como Live Server) o directamente en GitHub Pages. También puedes <a href="datos.xml">abrir datos.xml directamente</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Proyecto Final — Diseño de Páginas y Aplicaciones Web I | UCATEBA</p>
+  </footer>
+</body>
+</html>
