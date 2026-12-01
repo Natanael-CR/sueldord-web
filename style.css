@@ -516,9 +516,9 @@ footer p {
   display: block;
 }
 
-/* =========================================
-10. MENÚ DESPLEGABLE SOLO EN MÓVIL
-   ========================================= */
+/* ===================================================================================
+10. ESTE PEDAZO DE BLOQUE DE COFIGO AYUDARA A QUE MENÚ SEA DESPLEGABLE EN EL MÓVIL
+   =================================================================================== */
 .boton-menu-movil {
   display: none;
   background-color: var(--color-secundario);
@@ -571,5 +571,27 @@ footer p {
     width: 100%;
     padding: 0.45rem 0.75rem;
     font-size: 0.92rem;
+  }
+}
+
+/* =========================================
+11. AJUSTE DE TABLAS EN MÓVIL
+   ========================================= */
+@media (max-width: 600px) {
+  .hero {
+    overflow-x: hidden;
+  }
+
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  th, td {
+    padding: 0.65rem 0.55rem;
+    font-size: 0.82rem;
+    white-space: nowrap;
   }
 }
