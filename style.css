@@ -595,3 +595,117 @@ footer p {
     white-space: nowrap;
   }
 }
+
+/* ==================================================
+12. CORRECCIÓN DE CONTRASTE EN LA PAGINA DE CONTACTO
+   ================================================== */
+.info-contacto,
+.formulario-contacto {
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  color: var(--color-texto);
+}
+
+.campo-formulario input,
+.campo-formulario textarea {
+  background-color: var(--color-tarjeta);
+  color: var(--color-texto);
+  border: 1.5px solid var(--color-borde);
+}
+
+.campo-formulario input::placeholder,
+.campo-formulario textarea::placeholder {
+  color: var(--color-texto-suave);
+  opacity: 1;
+}
+
+/* =========================================
+13. INTERRUPTOR DE TEMA CLARO / OSCURO ( CON ICONOS )
+   ================================================== */
+.boton-tema {
+  background-color: var(--color-secundario);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  padding: 0.42rem 0.7rem;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: var(--transicion);
+}
+
+.boton-tema:hover,
+.boton-tema:focus {
+  background-color: var(--color-acento);
+}
+
+body.tema-oscuro {
+  --color-primario: #0b192c;
+  --color-secundario: #1e4976;
+  --color-acento: #0d9488;
+  --color-fondo: #111827;
+  --color-tarjeta: #1f2937;
+  --color-texto: #f3f4f6;
+  --color-texto-suave: #9ca3af;
+  --color-borde: #374151;
+}
+
+body.tema-oscuro .caja-info,
+body.tema-oscuro .nota-aviso {
+  background-color: #111827;
+}
+
+body.tema-oscuro .caja-info:hover,
+body.tema-oscuro tbody tr:hover {
+  background-color: #283548;
+}
+
+body.tema-oscuro .tarjeta-rango,
+body.tema-oscuro table,
+body.tema-oscuro .visor-xml {
+  background-color: #1f2937;
+}
+
+body.tema-oscuro input,
+body.tema-oscuro select,
+body.tema-oscuro textarea {
+  background-color: #111827;
+  color: #f3f4f6;
+  border-color: #4b5563;
+}
+
+@media (max-width: 600px) {
+  .controles-movil {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+}
+
+/* =========================================
+   CONTRASTE DE TEXTOS Y TÍTULOS EN MODO OSCURO
+   ========================================= */
+body.tema-oscuro h1,
+body.tema-oscuro h2,
+body.tema-oscuro h3,
+body.tema-oscuro h4,
+body.tema-oscuro p,
+body.tema-oscuro label,
+body.tema-oscuro li,
+body.tema-oscuro td,
+body.tema-oscuro th {
+  color: var(--color-texto);
+}
+
+body.tema-oscuro .ayuda-campo,
+body.tema-oscuro .nota-aviso {
+  color: var(--color-texto-suave);
+}
+
+body.tema-oscuro a {
+  color: #5eead4;
+}
+
+body.tema-oscuro .menu-navegacion a {
+  color: #ffffff;
+}

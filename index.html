@@ -10,15 +10,26 @@
   <header>
     <nav class="menu-navegacion" aria-label="Navegación principal">
       <div class="logo">Sueldo<span>RD</span></div>
-      <button
-        type="button"
-        class="boton-menu-movil"
-        aria-expanded="false"
-        aria-controls="lista-navegacion"
-        aria-label="Abrir o cerrar menú de navegación"
-      >
-        Menú
-      </button>
+      <div class="controles-movil">
+        <button
+          type="button"
+          id="boton-tema"
+          class="boton-tema"
+          aria-label="Activar modo oscuro"
+          title="Cambiar tema"
+        >
+          🌙
+        </button>
+        <button
+          type="button"
+          class="boton-menu-movil"
+          aria-expanded="false"
+          aria-controls="lista-navegacion"
+          aria-label="Abrir o cerrar menú de navegación"
+        >
+          Menú
+        </button>
+      </div>
       <ul id="lista-navegacion">
         <li><a href="index.html" aria-current="page">Inicio</a></li>
         <li><a href="about.html">Guía y Tabla</a></li>
@@ -186,6 +197,30 @@
         if (window.innerWidth > 600 && lista.classList.contains("abierto")) {
           cerrarMenu();
         }
+      });
+    })();
+  </script>
+  <script>
+    (function configurarTema() {
+      const botonTema = document.getElementById("boton-tema");
+      if (!botonTema) return;
+
+      const aplicarTema = (oscuro) => {
+        document.body.classList.toggle("tema-oscuro", oscuro);
+        botonTema.textContent = oscuro ? "☀️" : "🌙";
+        botonTema.setAttribute(
+          "aria-label",
+          oscuro ? "Activar modo claro" : "Activar modo oscuro"
+        );
+      };
+
+      const guardado = localStorage.getItem("sueldord-tema");
+      aplicarTema(guardado === "oscuro");
+
+      botonTema.addEventListener("click", () => {
+        const esOscuroAhora = !document.body.classList.contains("tema-oscuro");
+        aplicarTema(esOscuroAhora);
+        localStorage.setItem("sueldord-tema", esOscuroAhora ? "oscuro" : "claro");
       });
     })();
   </script>
