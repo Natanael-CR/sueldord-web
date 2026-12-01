@@ -5,7 +5,7 @@
   <xsl:template match="/catalogo">
     <div class="grid-rangos">
       <xsl:for-each select="escenario">
-        <article class="tarjeta-rango">
+        <article class="tarjeta-rango" data-salario="{@salario-base}">
           <p class="ayuda-campo"><xsl:value-of select="categoria"/></p>
           <h3><xsl:value-of select="titulo"/></h3>
           <p class="neto-destacado"><strong>Referencia:</strong> <xsl:value-of select="salarioReferencial"/></p>

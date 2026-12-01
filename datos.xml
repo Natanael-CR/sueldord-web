@@ -2,51 +2,67 @@
 <?xml-stylesheet type="text/xsl" href="catalogo.xsl"?>
 <!DOCTYPE catalogo SYSTEM "catalogo.dtd">
 <catalogo>
-  <escenario id="E01">
+  <escenario id="E01" salario-base="20000">
     <titulo>Primer Empleo Formal</titulo>
     <categoria>Entrada al mercado laboral</categoria>
-    <salarioReferencial>RD$ 20,000.00</salarioReferencial>
-    <resumen>Escenario base para quien inicia su primer contrato formal y recibe sus primeros descuentos de seguridad social.</resumen>
-    <impacto>Permite anticipar el neto mensual antes de comprometer gastos fijos.</impacto>
+    <salarioReferencial>RD$ 20,000.00 / mes (RD$ 240,000.00 / año)</salarioReferencial>
+    <resumen>Escenario base para quien inicia su primer contrato formal y recibe sus primeros descuentos de seguridad social, con proyección anual estimada de RD$ 225,816.00 netos.</resumen>
+    <impacto>Permite anticipar el neto mensual y anual antes de comprometer gastos fijos.</impacto>
   </escenario>
 
-  <escenario id="E02">
+  <escenario id="E02" salario-base="25000">
     <titulo>Salario Operativo o Comercio</titulo>
     <categoria>Sector servicios y tiendas</categoria>
-    <salarioReferencial>RD$ 25,000.00</salarioReferencial>
-    <resumen>Referencia común en puestos de atención, ventas y apoyo operativo con aportes estándar de AFP y ARS.</resumen>
-    <impacto>Facilita calcular cuánto queda disponible para transporte, comida y ahorro.</impacto>
+    <salarioReferencial>RD$ 25,000.00 / mes (RD$ 300,000.00 / año)</salarioReferencial>
+    <resumen>Referencia común en puestos de atención, ventas y apoyo operativo con aportes estándar de AFP y ARS, equivalente a RD$ 282,270.00 netos anuales estimados.</resumen>
+    <impacto>Facilita calcular cuánto queda disponible para transporte, comida, ahorro y planificación anual.</impacto>
   </escenario>
 
-  <escenario id="E03">
+  <escenario id="E03" salario-base="35000">
     <titulo>Perfil Técnico Intermedio</titulo>
     <categoria>Soporte, administración y técnicos</categoria>
-    <salarioReferencial>RD$ 35,000.00</salarioReferencial>
-    <resumen>Escenario habitual para roles técnicos o administrativos con deducciones proporcionales de seguridad social.</resumen>
-    <impacto>Ayuda a presupuestar metas mensuales y fondos de emergencia.</impacto>
+    <salarioReferencial>RD$ 35,000.00 / mes (RD$ 420,000.00 / año)</salarioReferencial>
+    <resumen>Escenario habitual para roles técnicos o administrativos con deducciones proporcionales de seguridad social y proyección neta anual de RD$ 395,178.00.</resumen>
+    <impacto>Ayuda a presupuestar metas mensuales, fondos de emergencia y objetivos a 12 meses.</impacto>
   </escenario>
 
-  <escenario id="E04">
+  <escenario id="E04" salario-base="50000">
     <titulo>Perfil Especializado o Supervisión</titulo>
     <categoria>Coordinación y áreas especializadas</categoria>
-    <salarioReferencial>RD$ 50,000.00</salarioReferencial>
-    <resumen>Muestra el comportamiento de los aportes de AFP y ARS en niveles de mayor responsabilidad salarial.</resumen>
-    <impacto>Sirve como guía inicial para comparar ofertas de empleo en el país.</impacto>
+    <salarioReferencial>RD$ 50,000.00 / mes (RD$ 600,000.00 / año)</salarioReferencial>
+    <resumen>Muestra el comportamiento de los aportes de AFP y ARS en niveles de mayor responsabilidad salarial, con neto anual estimado de RD$ 564,540.00.</resumen>
+    <impacto>Sirve como guía inicial para comparar ofertas de empleo y proyectar ingresos anuales en el país.</impacto>
   </escenario>
 
-  <escenario id="E05">
+  <escenario id="E05" salario-base="35000">
     <titulo>Pago Quincenal Estimado</titulo>
     <categoria>Frecuencia de nómina</categoria>
-    <salarioReferencial>RD$ 17,500.00 por quincena</salarioReferencial>
-    <resumen>Representa la división quincenal de un salario mensual de RD$ 35,000.00 para organizar pagos por fecha.</resumen>
-    <impacto>Evita confusiones al planificar cuotas o pagos que caen a mitad o fin de mes.</impacto>
+    <salarioReferencial>RD$ 17,500.00 por quincena (base RD$ 35,000.00 / mes)</salarioReferencial>
+    <resumen>Representa la división quincenal de un salario mensual de RD$ 35,000.00 (RD$ 420,000.00 brutos anuales) para organizar pagos por fecha.</resumen>
+    <impacto>Evita confusiones al planificar cuotas o pagos que caen a mitad, fin de mes o a lo largo del año.</impacto>
   </escenario>
 
-  <escenario id="E06">
+  <escenario id="E06" salario-base="75000">
     <titulo>Salario Profesional Avanzado</titulo>
     <categoria>Especialistas y mandos medios</categoria>
-    <salarioReferencial>RD$ 75,000.00</salarioReferencial>
-    <resumen>Escenario de referencia para perfiles con mayor experiencia, manteniendo el foco educativo sobre AFP y ARS.</resumen>
-    <impacto>Orienta sobre la diferencia entre ingreso bruto acordado y recepción neta estimada.</impacto>
+    <salarioReferencial>RD$ 75,000.00 / mes (RD$ 900,000.00 / año)</salarioReferencial>
+    <resumen>Escenario de referencia para perfiles con mayor experiencia, manteniendo el foco educativo sobre AFP y ARS, con neto anual estimado de RD$ 846,810.00.</resumen>
+    <impacto>Orienta sobre la diferencia entre ingreso bruto acordado y recepción neta estimada mensual y anual.</impacto>
+  </escenario>
+
+  <escenario id="E07" salario-base="100000">
+    <titulo>Perfil Senior o Especialista</titulo>
+    <categoria>Jefatura o perfil senior</categoria>
+    <salarioReferencial>RD$ 100,000.00 / mes (RD$ 1,200,000.00 / año)</salarioReferencial>
+    <resumen>Escenario de mayor responsabilidad técnica o de gestión en la tabla comparativa, con deducciones anuales estimadas de RD$ 70,920.00 y neto anual de RD$ 1,129,080.00.</resumen>
+    <impacto>Permite evaluar el acumulado anual de aportes de AFP y SFS y planificar presupuestos a 12 meses.</impacto>
+  </escenario>
+
+  <escenario id="E08" salario-base="150000">
+    <titulo>Perfil Gerencial o Alta Especialización</titulo>
+    <categoria>Gerencia o alta especialización</categoria>
+    <salarioReferencial>RD$ 150,000.00 / mes (RD$ 1,800,000.00 / año)</salarioReferencial>
+    <resumen>Escenario superior de referencia en la tabla comparativa, con proyección neta anual estimada de RD$ 1,693,620.00 bajo tasas fijas referenciales.</resumen>
+    <impacto>Ilustra el techo de la escala comparativa y recuerda que los cálculos son orientativos sin topes ni retenciones adicionales.</impacto>
   </escenario>
 </catalogo>

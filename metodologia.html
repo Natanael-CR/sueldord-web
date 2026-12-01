@@ -26,20 +26,34 @@
     <section class="hero" aria-labelledby="titulo-metodologia">
       <h1 id="titulo-metodologia">Metodología y Alcance de las Estimaciones</h1>
       <p>
-        Transparencia sobre cómo se construyen los ejemplos y tablas presentados en <strong>SueldoRD</strong>.
+        Transparencia sobre las fórmulas, porcentajes y estructura técnica utilizados en la calculadora, las tablas y el catálogo de <strong>SueldoRD</strong>.
       </p>
 
       <article class="caja-info">
-        <h2>Porcentajes de Referencia Aplicados</h2>
+        <h2>Porcentajes y Fórmulas Mensuales</h2>
         <p>
-          En las tarjetas de ejemplo y en la tabla comparativa se utiliza como referencia orientativa un <strong>2.87%</strong> estimado para AFP y un <strong>3.04%</strong> estimado para ARS/SFS sobre el salario bruto de ejemplo, sumando un <strong>5.91%</strong> aproximado de deducción combinada en esos escenarios.
+          Tanto en la calculadora interactiva como en las tablas comparativas se aplica sobre el salario bruto mensual un <strong>2.87%</strong> estimado para AFP y un <strong>3.04%</strong> estimado para ARS/SFS, sumando un <strong>5.91%</strong> de deducción combinada referencial. El sueldo neto mensual resulta de restar el total descontado al salario bruto ingresado.
+        </p>
+      </article>
+
+      <article class="caja-info">
+        <h2>Proyección Anual (12 Meses)</h2>
+        <p>
+          Para ofrecer una perspectiva anual de referencia, el sistema multiplica por <strong>12</strong> el salario bruto mensual, cada aporte individual (AFP y ARS/SFS), el total de descuentos y el sueldo neto estimado, manteniendo la misma proporción porcentual de deducción.
+        </p>
+      </article>
+
+      <article class="caja-info">
+        <h2>Estructura de Escenarios (XML / DTD / XSLT) e Interactividad</h2>
+        <p>
+          Los ocho escenarios del <a href="catalog.html">Catálogo</a> (desde RD$ 20,000.00 hasta RD$ 150,000.00) se modelan en XML con validación DTD y transformación XSLT, incluyendo respaldo embebido para ejecución local sin servidor. Al seleccionar una tarjeta, el monto base se envía mediante parámetro de URL (<code>?salario=...</code>) a la calculadora de <a href="index.html">Inicio</a>.
         </p>
       </article>
 
       <article class="caja-info">
         <h2>Elementos No Incluidos en la Estimación Base</h2>
         <p>
-          Los ejemplos rápidos no incorporan retenciones de Impuesto Sobre la Renta (ISR), topes salariales de cotización, bonificaciones variables, comisiones, horas extras ni descuentos particulares acordados por el trabajador.
+          Los ejemplos y cálculos rápidos no incorporan retenciones de Impuesto Sobre la Renta (ISR), topes salariales de cotización, bonificaciones variables, comisiones, horas extras ni descuentos particulares acordados por el trabajador.
         </p>
       </article>
 

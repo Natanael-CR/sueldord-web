@@ -10,7 +10,7 @@
   <header>
     <nav class="menu-navegacion" aria-label="Navegación principal">
       <div class="logo">Sueldo<span>RD</span></div>
-    <ul>
+      <ul>
         <li><a href="index.html">Inicio</a></li>
         <li><a href="about.html" aria-current="page">Guía y Tabla</a></li>
         <li><a href="catalog.html">Catálogo</a></li>
@@ -43,66 +43,61 @@
         </p>
       </article>
 
-      <section aria-labelledby="titulo-tabla">
-        <h2 id="titulo-tabla">Tabla Comparativa de Deducciones Estimadas</h2>
-        <div class="tabla-contenedor">
-          <table aria-describedby="descripcion-tabla">
-            <caption id="descripcion-tabla">
-              Estimación mensual de aportes de AFP (2.87%) y ARS (3.04%) y sueldo neto aproximado en RD$.
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">Salario Bruto</th>
-                <th scope="col">AFP (2.87% est.)</th>
-                <th scope="col">ARS (3.04% est.)</th>
-                <th scope="col">Total Descuento Est.</th>
-                <th scope="col">Neto Aproximado</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">RD$ 20,000.00</th>
-                <td>RD$ 574.00</td>
-                <td>RD$ 608.00</td>
-                <td>RD$ 1,182.00</td>
-                <td><strong>RD$ 18,818.00</strong></td>
-              </tr>
-              <tr>
-                <th scope="row">RD$ 25,000.00</th>
-                <td>RD$ 717.50</td>
-                <td>RD$ 760.00</td>
-                <td>RD$ 1,477.50</td>
-                <td><strong>RD$ 23,522.50</strong></td>
-              </tr>
-              <tr>
-                <th scope="row">RD$ 35,000.00</th>
-                <td>RD$ 1,004.50</td>
-                <td>RD$ 1,064.00</td>
-                <td>RD$ 2,068.50</td>
-                <td><strong>RD$ 32,931.50</strong></td>
-              </tr>
-              <tr>
-                <th scope="row">RD$ 50,000.00</th>
-                <td>RD$ 1,435.00</td>
-                <td>RD$ 1,520.00</td>
-                <td>RD$ 2,955.00</td>
-                <td><strong>RD$ 47,045.00</strong></td>
-              </tr>
-              <tr>
-                <th scope="row">RD$ 75,000.00</th>
-                <td>RD$ 2,152.50</td>
-                <td>RD$ 2,280.00</td>
-                <td>RD$ 4,432.50</td>
-                <td><strong>RD$ 70,567.50</strong></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+      <section aria-labelledby="titulo-tabla-mensual">
+        <h2 id="titulo-tabla-mensual">Tabla Comparativa de Deducciones Estimadas (Mensual)</h2>
+        <p>Estimación mensual de aportes de AFP (2.87%) y ARS (3.04%) y sueldo neto aproximado en RD$.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Salario Bruto</th>
+              <th>AFP (2.87% est.)</th>
+              <th>ARS (3.04% est.)</th>
+              <th>Total Descuento Est.</th>
+              <th>Neto Aproximado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>RD$ 20,000.00</td><td>RD$ 574.00</td><td>RD$ 608.00</td><td>RD$ 1,182.00</td><td><strong>RD$ 18,818.00</strong></td></tr>
+            <tr><td>RD$ 25,000.00</td><td>RD$ 717.50</td><td>RD$ 760.00</td><td>RD$ 1,477.50</td><td><strong>RD$ 23,522.50</strong></td></tr>
+            <tr><td>RD$ 35,000.00</td><td>RD$ 1,004.50</td><td>RD$ 1,064.00</td><td>RD$ 2,068.50</td><td><strong>RD$ 32,931.50</strong></td></tr>
+            <tr><td>RD$ 50,000.00</td><td>RD$ 1,435.00</td><td>RD$ 1,520.00</td><td>RD$ 2,955.00</td><td><strong>RD$ 47,045.00</strong></td></tr>
+            <tr><td>RD$ 75,000.00</td><td>RD$ 2,152.50</td><td>RD$ 2,280.00</td><td>RD$ 4,432.50</td><td><strong>RD$ 70,567.50</strong></td></tr>
+            <tr><td>RD$ 100,000.00</td><td>RD$ 2,870.00</td><td>RD$ 3,040.00</td><td>RD$ 5,910.00</td><td><strong>RD$ 94,090.00</strong></td></tr>
+            <tr><td>RD$ 150,000.00</td><td>RD$ 4,305.00</td><td>RD$ 4,560.00</td><td>RD$ 8,865.00</td><td><strong>RD$ 141,135.00</strong></td></tr>
+          </tbody>
+        </table>
       </section>
 
-      <p class="nota-aviso">
-        Los cálculos de esta tabla son referenciales para fines informativos y académicos.
-      </p>
+        <br></br>
+
+      <section aria-labelledby="titulo-tabla-anual">
+        <h2 id="titulo-tabla-anual">Tabla Comparativa de Deducciones Estimadas (Anual — 12 meses)</h2>
+        <p>Proyección anual a 12 meses de salario bruto, aportes de AFP y ARS, deducciones y sueldo neto aproximado en RD$.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Salario Bruto Anual</th>
+              <th>AFP Anual (2.87%)</th>
+              <th>ARS Anual (3.04%)</th>
+              <th>Total Descuento Anual</th>
+              <th>Neto Anual Aproximado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>RD$ 240,000.00</td><td>RD$ 6,888.00</td><td>RD$ 7,296.00</td><td>RD$ 14,184.00</td><td><strong>RD$ 225,816.00</strong></td></tr>
+            <tr><td>RD$ 300,000.00</td><td>RD$ 8,610.00</td><td>RD$ 9,120.00</td><td>RD$ 17,730.00</td><td><strong>RD$ 282,270.00</strong></td></tr>
+            <tr><td>RD$ 420,000.00</td><td>RD$ 12,054.00</td><td>RD$ 12,768.00</td><td>RD$ 24,822.00</td><td><strong>RD$ 395,178.00</strong></td></tr>
+            <tr><td>RD$ 600,000.00</td><td>RD$ 17,220.00</td><td>RD$ 18,240.00</td><td>RD$ 35,460.00</td><td><strong>RD$ 564,540.00</strong></td></tr>
+            <tr><td>RD$ 900,000.00</td><td>RD$ 25,830.00</td><td>RD$ 27,360.00</td><td>RD$ 53,190.00</td><td><strong>RD$ 846,810.00</strong></td></tr>
+            <tr><td>RD$ 1,200,000.00</td><td>RD$ 34,440.00</td><td>RD$ 36,480.00</td><td>RD$ 70,920.00</td><td><strong>RD$ 1,129,080.00</strong></td></tr>
+            <tr><td>RD$ 1,800,000.00</td><td>RD$ 51,660.00</td><td>RD$ 54,720.00</td><td>RD$ 106,380.00</td><td><strong>RD$ 1,693,620.00</strong></td></tr>
+          </tbody>
+        </table>
+
+        <p class="nota-aviso">Los cálculos de estas tablas son referenciales para fines informativos y académicos.</p>
+      </section>
     </section>
   </main>
 

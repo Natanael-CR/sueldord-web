@@ -26,13 +26,12 @@
     <section class="hero" aria-labelledby="titulo-catalogo">
       <h1 id="titulo-catalogo">Catálogo de Escenarios Salariales en RD</h1>
       <p>
-       Consulta ejemplos de escenarios salariales de referencia en República Dominicana para comparar ingresos y deducciones estimadas.
+        Consulta ejemplos de escenarios salariales de referencia en República Dominicana y haz clic en cualquiera para enviarlo directamente a la calculadora.
       </p>
 
       <div id="catalogo-contenedor" class="visor-xml" aria-live="polite">
         <p>Cargando escenarios salariales...</p>
       </div>
-
     </section>
   </main>
 
@@ -43,52 +42,68 @@
   <script id="datos-xml-respaldo" type="application/xml">
 <?xml version="1.0" encoding="UTF-8"?>
 <catalogo>
-  <escenario id="E01">
+  <escenario id="E01" salario-base="20000">
     <titulo>Primer Empleo Formal</titulo>
     <categoria>Entrada al mercado laboral</categoria>
-    <salarioReferencial>RD$ 20,000.00</salarioReferencial>
-    <resumen>Escenario base para quien inicia su primer contrato formal y recibe sus primeros descuentos de seguridad social.</resumen>
-    <impacto>Permite anticipar el neto mensual antes de comprometer gastos fijos.</impacto>
+    <salarioReferencial>RD$ 20,000.00 / mes (RD$ 240,000.00 / año)</salarioReferencial>
+    <resumen>Escenario base para quien inicia su primer contrato formal y recibe sus primeros descuentos de seguridad social, con proyección anual estimada de RD$ 225,816.00 netos.</resumen>
+    <impacto>Permite anticipar el neto mensual y anual antes de comprometer gastos fijos.</impacto>
   </escenario>
 
-  <escenario id="E02">
+  <escenario id="E02" salario-base="25000">
     <titulo>Salario Operativo o Comercio</titulo>
     <categoria>Sector servicios y tiendas</categoria>
-    <salarioReferencial>RD$ 25,000.00</salarioReferencial>
-    <resumen>Referencia común en puestos de atención, ventas y apoyo operativo con aportes estándar de AFP y ARS.</resumen>
-    <impacto>Facilita calcular cuánto queda disponible para transporte, comida y ahorro.</impacto>
+    <salarioReferencial>RD$ 25,000.00 / mes (RD$ 300,000.00 / año)</salarioReferencial>
+    <resumen>Referencia común en puestos de atención, ventas y apoyo operativo con aportes estándar de AFP y ARS, equivalente a RD$ 282,270.00 netos anuales estimados.</resumen>
+    <impacto>Facilita calcular cuánto queda disponible para transporte, comida, ahorro y planificación anual.</impacto>
   </escenario>
 
-  <escenario id="E03">
+  <escenario id="E03" salario-base="35000">
     <titulo>Perfil Técnico Intermedio</titulo>
     <categoria>Soporte, administración y técnicos</categoria>
-    <salarioReferencial>RD$ 35,000.00</salarioReferencial>
-    <resumen>Escenario habitual para roles técnicos o administrativos con deducciones proporcionales de seguridad social.</resumen>
-    <impacto>Ayuda a presupuestar metas mensuales y fondos de emergencia.</impacto>
+    <salarioReferencial>RD$ 35,000.00 / mes (RD$ 420,000.00 / año)</salarioReferencial>
+    <resumen>Escenario habitual para roles técnicos o administrativos con deducciones proporcionales de seguridad social y proyección neta anual de RD$ 395,178.00.</resumen>
+    <impacto>Ayuda a presupuestar metas mensuales, fondos de emergencia y objetivos a 12 meses.</impacto>
   </escenario>
 
-  <escenario id="E04">
+  <escenario id="E04" salario-base="50000">
     <titulo>Perfil Especializado o Supervisión</titulo>
     <categoria>Coordinación y áreas especializadas</categoria>
-    <salarioReferencial>RD$ 50,000.00</salarioReferencial>
-    <resumen>Muestra el comportamiento de los aportes de AFP y ARS en niveles de mayor responsabilidad salarial.</resumen>
-    <impacto>Sirve como guía inicial para comparar ofertas de empleo en el país.</impacto>
+    <salarioReferencial>RD$ 50,000.00 / mes (RD$ 600,000.00 / año)</salarioReferencial>
+    <resumen>Muestra el comportamiento de los aportes de AFP y ARS en niveles de mayor responsabilidad salarial, con neto anual estimado de RD$ 564,540.00.</resumen>
+    <impacto>Sirve como guía inicial para comparar ofertas de empleo y proyectar ingresos anuales en el país.</impacto>
   </escenario>
 
-  <escenario id="E05">
+  <escenario id="E05" salario-base="35000">
     <titulo>Pago Quincenal Estimado</titulo>
     <categoria>Frecuencia de nómina</categoria>
-    <salarioReferencial>RD$ 17,500.00 por quincena</salarioReferencial>
-    <resumen>Representa la división quincenal de un salario mensual de RD$ 35,000.00 para organizar pagos por fecha.</resumen>
-    <impacto>Evita confusiones al planificar cuotas o pagos que caen a mitad o fin de mes.</impacto>
+    <salarioReferencial>RD$ 17,500.00 por quincena (base RD$ 35,000.00 / mes)</salarioReferencial>
+    <resumen>Representa la división quincenal de un salario mensual de RD$ 35,000.00 (RD$ 420,000.00 brutos anuales) para organizar pagos por fecha.</resumen>
+    <impacto>Evita confusiones al planificar cuotas o pagos que caen a mitad, fin de mes o a lo largo del año.</impacto>
   </escenario>
 
-  <escenario id="E06">
+  <escenario id="E06" salario-base="75000">
     <titulo>Salario Profesional Avanzado</titulo>
     <categoria>Especialistas y mandos medios</categoria>
-    <salarioReferencial>RD$ 75,000.00</salarioReferencial>
-    <resumen>Escenario de referencia para perfiles con mayor experiencia, manteniendo el foco educativo sobre AFP y ARS.</resumen>
-    <impacto>Orienta sobre la diferencia entre ingreso bruto acordado y recepción neta estimada.</impacto>
+    <salarioReferencial>RD$ 75,000.00 / mes (RD$ 900,000.00 / año)</salarioReferencial>
+    <resumen>Escenario de referencia para perfiles con mayor experiencia, manteniendo el foco educativo sobre AFP y ARS, con neto anual estimado de RD$ 846,810.00.</resumen>
+    <impacto>Orienta sobre la diferencia entre ingreso bruto acordado y recepción neta estimada mensual y anual.</impacto>
+  </escenario>
+
+  <escenario id="E07" salario-base="100000">
+    <titulo>Perfil Senior o Especialista</titulo>
+    <categoria>Jefatura o perfil senior</categoria>
+    <salarioReferencial>RD$ 100,000.00 / mes (RD$ 1,200,000.00 / año)</salarioReferencial>
+    <resumen>Escenario de mayor responsabilidad técnica o de gestión en la tabla comparativa, con deducciones anuales estimadas de RD$ 70,920.00 y neto anual de RD$ 1,129,080.00.</resumen>
+    <impacto>Permite evaluar el acumulado anual de aportes de AFP y SFS y planificar presupuestos a 12 meses.</impacto>
+  </escenario>
+
+  <escenario id="E08" salario-base="150000">
+    <titulo>Perfil Gerencial o Alta Especialización</titulo>
+    <categoria>Gerencia o alta especialización</categoria>
+    <salarioReferencial>RD$ 150,000.00 / mes (RD$ 1,800,000.00 / año)</salarioReferencial>
+    <resumen>Escenario superior de referencia en la tabla comparativa, con proyección neta anual estimada de RD$ 1,693,620.00 bajo tasas fijas referenciales.</resumen>
+    <impacto>Ilustra el techo de la escala comparativa y recuerda que los cálculos son orientativos sin topes ni retenciones adicionales.</impacto>
   </escenario>
 </catalogo>
   </script>
@@ -103,6 +118,70 @@
         return el ? el.textContent.trim() : "";
       };
 
+      const irACalculadora = (salarioBase) => {
+        const monto = Number(salarioBase);
+        if (!Number.isFinite(monto) || monto < 0) {
+          window.location.href = "index.html";
+          return;
+        }
+        window.location.href = `index.html?salario=${encodeURIComponent(monto)}`;
+      };
+
+      const extraerSalarioDeTarjeta = (tarjeta, indice, xmlDoc) => {
+        const desdeAtributo = tarjeta.getAttribute("data-salario");
+        if (desdeAtributo && Number.isFinite(Number(desdeAtributo))) {
+          return Number(desdeAtributo);
+        }
+
+        if (xmlDoc) {
+          const escenarios = Array.from(xmlDoc.querySelectorAll("escenario"));
+          const esc = escenarios[indice];
+          if (esc) {
+            const attrXml = esc.getAttribute("salario-base");
+            if (attrXml && Number.isFinite(Number(attrXml))) {
+              return Number(attrXml);
+            }
+          }
+        }
+
+        const textoTarjeta = tarjeta.textContent || "";
+        if (/quincena/i.test(textoTarjeta) && /35,000/i.test(textoTarjeta)) {
+          return 35000;
+        }
+
+        const coincidencia = textoTarjeta.match(/RD\$\s*([\d,]+(?:\.\d+)?)/i);
+        if (coincidencia) {
+          const limpio = Number(coincidencia[1].replace(/,/g, ""));
+          if (Number.isFinite(limpio)) {
+            return limpio;
+          }
+        }
+
+        return null;
+      };
+
+      const activarNavegacionEnTarjetas = (xmlDoc = null) => {
+        const tarjetas = Array.from(contenedor.querySelectorAll(".tarjeta-rango"));
+        tarjetas.forEach((tarjeta, indice) => {
+          tarjeta.setAttribute("role", "button");
+          tarjeta.setAttribute("tabindex", "0");
+          tarjeta.style.cursor = "pointer";
+
+          const manejarAccion = () => {
+            const salario = extraerSalarioDeTarjeta(tarjeta, indice, xmlDoc);
+            irACalculadora(salario);
+          };
+
+          tarjeta.addEventListener("click", manejarAccion);
+          tarjeta.addEventListener("keydown", (evento) => {
+            if (evento.key === "Enter" || evento.key === " ") {
+              evento.preventDefault();
+              manejarAccion();
+            }
+          });
+        });
+      };
+
       const renderizarTarjetas = (xmlDoc) => {
         const escenarios = Array.from(xmlDoc.querySelectorAll("escenario"));
         if (!escenarios.length) {
@@ -110,24 +189,41 @@
           return;
         }
 
-        const tarjetas = escenarios.map((esc) => `
-          <article class="tarjeta-rango">
-            <p class="ayuda-campo">${obtenerTexto(esc, "categoria")}</p>
-            <h3>${obtenerTexto(esc, "titulo")}</h3>
-            <p class="neto-destacado"><strong>Referencia:</strong> ${obtenerTexto(esc, "salarioReferencial")}</p>
-            <p>${obtenerTexto(esc, "resumen")}</p>
-            <p class="nota-aviso"><strong>Utilidad:</strong> ${obtenerTexto(esc, "impacto")}</p>
-          </article>
-        `).join("");
+        const tarjetas = escenarios.map((esc) => {
+          const salarioBase = esc.getAttribute("salario-base") || "";
+          return `
+            <article class="tarjeta-rango" data-salario="${salarioBase}" title="Enviar este escenario a la calculadora">
+              <p class="ayuda-campo">${obtenerTexto(esc, "categoria")}</p>
+              <h3>${obtenerTexto(esc, "titulo")}</h3>
+              <p class="neto-destacado"><strong>Referencia:</strong> ${obtenerTexto(esc, "salarioReferencial")}</p>
+              <p>${obtenerTexto(esc, "resumen")}</p>
+              <p class="nota-aviso"><strong>Utilidad:</strong> ${obtenerTexto(esc, "impacto")}</p>
+              <p class="ayuda-campo"><strong>Clic para calcular en Inicio →</strong></p>
+            </article>
+          `;
+        }).join("");
 
         contenedor.innerHTML = `<div class="grid-rangos">${tarjetas}</div>`;
+        activarNavegacionEnTarjetas(xmlDoc);
       };
 
-      try {
-        if (window.location.protocol === "file:") {
-          throw new Error("Modo local file://");
+      const cargarDesdeRespaldo = () => {
+        const respaldoEl = document.getElementById("datos-xml-respaldo");
+        if (respaldoEl) {
+          const xmlRespaldoDoc = parser.parseFromString(respaldoEl.textContent.trim(), "application/xml");
+          renderizarTarjetas(xmlRespaldoDoc);
+        } else {
+          contenedor.innerHTML = '<p class="nota-aviso">No se pudo cargar el catálogo.</p>';
         }
+      };
 
+      // En apertura directa por doble clic (file://), usa el XML embebido sin disparar fetch local
+      if (window.location.protocol === "file:") {
+        cargarDesdeRespaldo();
+        return;
+      }
+
+      try {
         const [xmlRes, xslRes] = await Promise.all([
           fetch("datos.xml"),
           fetch("catalogo.xsl")
@@ -153,19 +249,14 @@
           if (fragmento && fragmento.childNodes.length > 0) {
             contenedor.innerHTML = "";
             contenedor.appendChild(fragmento);
+            activarNavegacionEnTarjetas(xmlDoc);
             return;
           }
         }
 
         renderizarTarjetas(xmlDoc);
       } catch (error) {
-        const respaldoEl = document.getElementById("datos-xml-respaldo");
-        if (respaldoEl) {
-          const xmlRespaldoDoc = parser.parseFromString(respaldoEl.textContent.trim(), "application/xml");
-          renderizarTarjetas(xmlRespaldoDoc);
-        } else {
-          contenedor.innerHTML = "<p class=\"nota-aviso\">No se pudo cargar el catálogo.</p>";
-        }
+        cargarDesdeRespaldo();
       }
     })();
   </script>

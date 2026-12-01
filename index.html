@@ -26,7 +26,7 @@
     <section class="hero" aria-labelledby="titulo-inicio">
       <h1 id="titulo-inicio">Calculadora de Sueldo Neto en República Dominicana</h1>
       <p>
-        Escribe tu salario bruto mensual para calcular al instante los aportes estimados de AFP y ARS/SFS y ver tu sueldo neto aproximado.
+        Escribe tu salario bruto mensual para calcular al instante los aportes estimados de AFP y ARS/SFS y ver tu sueldo neto aproximado mensual y anual.
       </p>
 
       <!-- Formulario de cálculo automático -->
@@ -48,95 +48,107 @@
         <button type="submit" class="btn-principal">Calcular ahora</button>
       </form>
 
-      <!-- Resultados en tiempo real -->
-      <div class="grid-rangos" aria-live="polite">
-        <article class="tarjeta-rango">
-          <h3>AFP (2.87% est.)</h3>
-          <p id="res-afp">RD$ 0.00</p>
-          <p class="ayuda-campo">Aporte estimado a pensión</p>
-        </article>
+      <!-- Resultados mensuales (6 tarjetas) -->
+      <section aria-labelledby="titulo-mensuales">
+        <h2 id="titulo-mensuales">Resultados Mensuales</h2>
+        <div class="grid-rangos" aria-live="polite">
+          <article class="tarjeta-rango">
+            <h3>Salario Bruto Mensual</h3>
+            <p id="res-bruto">RD$ 0.00</p>
+            <p class="ayuda-campo">Ingreso base ingresado</p>
+          </article>
 
-        <article class="tarjeta-rango">
-          <h3>ARS / SFS (3.04% est.)</h3>
-          <p id="res-ars">RD$ 0.00</p>
-          <p class="ayuda-campo">Aporte estimado a salud</p>
-        </article>
+          <article class="tarjeta-rango">
+            <h3>Sueldo Neto Mensual</h3>
+            <p id="res-neto" class="neto-destacado">RD$ 0.00</p>
+            <p class="ayuda-campo">Aproximado tras AFP y ARS</p>
+          </article>
 
-        <article class="tarjeta-rango">
-          <h3>Sueldo Neto Estimado</h3>
-          <p id="res-neto" class="neto-destacado">RD$ 0.00</p>
-          <p class="ayuda-campo">Total aproximado tras AFP y ARS</p>
-        </article>
-      </div>
+          <article class="tarjeta-rango">
+            <h3>AFP (2.87% est.)</h3>
+            <p id="res-afp">RD$ 0.00</p>
+            <p class="ayuda-campo">Aporte mensual a pensión</p>
+          </article>
 
-      <p class="nota-aviso">
-        Estimación orientativa con fines informativos. No incluye retenciones de ISR, topes cotizables, comisiones ni horas extras.
-      </p>
+          <article class="tarjeta-rango">
+            <h3>ARS / SFS (3.04% est.)</h3>
+            <p id="res-ars">RD$ 0.00</p>
+            <p class="ayuda-campo">Aporte mensual a salud</p>
+          </article>
+
+          <article class="tarjeta-rango">
+            <h3>Total Deducciones Mensuales</h3>
+            <p id="res-deducciones">RD$ 0.00</p>
+            <p class="ayuda-campo">Suma de AFP y ARS del mes</p>
+          </article>
+
+          <article class="tarjeta-rango">
+            <h3>Porcentaje Mensual Descontado</h3>
+            <p id="res-porcentaje">0.00%</p>
+            <p class="ayuda-campo">Porcentaje descontado del bruto</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Resultados anuales -->
+      <section aria-labelledby="titulo-anuales">
+        <h2 id="titulo-anuales">Resultados Anuales (12 meses)</h2>
+        <div class="grid-rangos" aria-live="polite">
+          <article class="tarjeta-rango">
+            <h3>Sueldo Bruto Anual</h3>
+            <p id="anual-bruto">RD$ 0.00</p>
+            <p class="ayuda-campo">Proyección estimada a 12 meses</p>
+          </article>
+
+          <article class="tarjeta-rango">
+            <h3>Sueldo Neto Anual</h3>
+            <p id="anual-neto" class="neto-destacado">RD$ 0.00</p>
+            <p class="ayuda-campo">Aproximado anual tras AFP y ARS</p>
+          </article>
+
+          <article class="tarjeta-rango">
+            <h3>AFP (Anual)</h3>
+            <p id="anual-afp">RD$ 0.00</p>
+            <p class="ayuda-campo">Aporte anual estimado a pensión</p>
+          </article>
+
+          <article class="tarjeta-rango">
+            <h3>ARS / SFS (Anual)</h3>
+            <p id="anual-sfs">RD$ 0.00</p>
+            <p class="ayuda-campo">Aporte anual estimado a salud</p>
+          </article>
+
+          <article class="tarjeta-rango">
+            <h3>Total Deducciones Anuales</h3>
+            <p id="anual-deducciones">RD$ 0.00</p>
+            <p class="ayuda-campo">Suma anual de AFP y ARS</p>
+          </article>
+
+          <article class="tarjeta-rango">
+            <h3>Porcentaje Anual Descontado</h3>
+            <p id="anual-porcentaje">0.00%</p>
+            <p class="ayuda-campo">Proporción retenida en el año</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- El verdadero motivo o razon del proyecto o programa, evito confusiones -->
+      <section class="caja-info" aria-labelledby="titulo-info-adicional">
+        <h2 id="titulo-info-adicional">Información adicional</h2>
+        <p>
+          Esta herramienta ofrece cálculos orientativos con fines educativos e informativos. No sustituye una liquidación formal de nómina ni contempla topes cotizables, comisiones, horas extras ni escalas tributarias actualizadas.
+        </p>
+        <p class="nota-aviso">
+          <strong>Última actualización:</strong> Diciembre de 2026.
+        </p>
+      </section>
     </section>
   </main>
 
   <footer>
-    <p>Proyecto Final — Diseño de Páginas y Aplicaciones Web I | UCATEBA</p>
+    <p> Proyecto Final — Diseño de Páginas y Aplicaciones Web I | UCATEBA </p>
   </footer>
 
-  <script>
-    const inputSalario = document.getElementById("salario-bruto");
-    const formSueldo = document.getElementById("form-sueldo");
-    const mensajeError = document.getElementById("mensaje-error");
-    const resAfp = document.getElementById("res-afp");
-    const resArs = document.getElementById("res-ars");
-    const resNeto = document.getElementById("res-neto");
-
-    const TASA_AFP = 0.0287;
-    const TASA_ARS = 0.0304;
-
-    function formatearRD(monto) {
-      return "RD$ " + monto.toLocaleString("es-DO", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      });
-    }
-
-    function actualizarCalculo() {
-      const texto = inputSalario.value.trim();
-
-      if (texto === "") {
-        mensajeError.textContent = "";
-        resAfp.textContent = "RD$ 0.00";
-        resArs.textContent = "RD$ 0.00";
-        resNeto.textContent = "RD$ 0.00";
-        return;
-      }
-
-      const bruto = parseFloat(texto);
-
-      if (isNaN(bruto) || bruto < 0) {
-        mensajeError.textContent = "Ingresa un monto válido mayor o igual a 0.";
-        resAfp.textContent = "RD$ 0.00";
-        resArs.textContent = "RD$ 0.00";
-        resNeto.textContent = "RD$ 0.00";
-        return;
-      }
-
-      mensajeError.textContent = "";
-
-      const afp = bruto * TASA_AFP;
-      const ars = bruto * TASA_ARS;
-      const neto = bruto - afp - ars;
-
-      resAfp.textContent = formatearRD(afp);
-      resArs.textContent = formatearRD(ars);
-      resNeto.textContent = formatearRD(neto);
-    }
-
-    // Calcula mientras el usuario escribe o cambia el número
-    inputSalario.addEventListener("input", actualizarCalculo);
-
-    // Con esto evito que la página se recargue al pulsar el botón y recalcula
-    formSueldo.addEventListener("submit", function (evento) {
-      evento.preventDefault();
-      actualizarCalculo();
-    });
-  </script>
+  <script src="calculadora.js"></script>
 </body>
 </html>
