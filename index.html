@@ -132,7 +132,7 @@
     // Calcula mientras el usuario escribe o cambia el número
     inputSalario.addEventListener("input", actualizarCalculo);
 
-    // Evita que la página se recargue al pulsar el botón y recalcula
+    // Con esto evito que la página se recargue al pulsar el botón y recalcula
     formSueldo.addEventListener("submit", function (evento) {
       evento.preventDefault();
       actualizarCalculo();

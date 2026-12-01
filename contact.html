@@ -3,14 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SueldoRD | Contacto y Consultas</title>
+  <title>SueldoRD | Contacto</title>
   <link rel="stylesheet" href="style.css">
+
+
 </head>
 <body>
   <header>
     <nav class="menu-navegacion" aria-label="Navegación principal">
       <div class="logo">Sueldo<span>RD</span></div>
-<ul>
+      <ul>
         <li><a href="index.html">Inicio</a></li>
         <li><a href="about.html">Guía y Tabla</a></li>
         <li><a href="catalog.html">Catálogo</a></li>
@@ -24,81 +26,243 @@
 
   <main>
     <section class="hero" aria-labelledby="titulo-contacto">
-      <h1 id="titulo-contacto">Contacto y Sugerencias</h1>
+      <h1 id="titulo-contacto">Contacto</h1>
       <p>
-        ¿Tienes alguna duda sobre la guía de sueldos, sugerencias de nuevos rangos o deseas enviar una consulta? Completa el formulario a continuación.
+        ¿Tienes dudas, sugerencias o comentarios sobre <strong>SueldoRD</strong>? Escríbeme o comunícate directamente a través de mis datos de contacto.
       </p>
 
-      <form class="formulario-contacto" action="#" method="post">
-        <div class="campo">
-          <label for="nombre">Nombre completo *</label>
-          <input
-            type="text"
-            id="nombre"
-            name="nombre"
-            placeholder="Ej. Natanael Cuello"
-            minlength="3"
-            maxlength="80"
-            pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ ]+"
-            title="Ingresa tu nombre usando solo letras y espacios (mínimo 3 caracteres)."
-            required
-          >
-          <small class="ayuda-campo">Obligatorio. Mínimo 3 letras.</small>
-        </div>
+      <div class="info-contacto" aria-label="Información de contacto del autor">
+        <h2>Información de contacto</h2>
+        <p><strong>Nombre:</strong> Natanael Cuello Reyes</p>
+        <p>
+          <strong>Teléfonos:</strong>
+          <a href="tel:+18093057890">(809) 305-7890</a> /
+          <a href="tel:+18496077890">(849) 607-7890</a>
+        </p>
+        <p>
+          <strong>Correo electrónico:</strong>
+          <a href="mailto:natanael06082004@gmail.com">natanael06082004@gmail.com</a>
+        </p>
+      </div>
 
-        <div class="campo">
-          <label for="correo">Correo electrónico *</label>
-          <input
-            type="email"
-            id="correo"
-            name="correo"
-            placeholder="Ej. correo@ejemplo.com"
-            title="Ingresa una dirección de correo electrónico válida."
-            required
-          >
-          <small class="ayuda-campo">Obligatorio. Debe tener un formato de correo válido.</small>
-        </div>
+      <form class="formulario-contacto" action="#" method="post" novalidate>
+  <h2>Envía un mensaje</h2>
 
-        <div class="campo">
-          <label for="motivo">Motivo de consulta *</label>
-          <select id="motivo" name="motivo" required>
-            <option value="" selected disabled>Selecciona una opción</option>
-            <option value="consulta-calculo">Consulta sobre cálculo salarial</option>
-            <option value="sugerencia-rango">Sugerencia de nuevo rango o tabla</option>
-            <option value="alianza-anuncios">Anuncios o colaboración</option>
-            <option value="otro">Otro tema</option>
-          </select>
-        </div>
+  <div class="campo-formulario">
+    <label for="nombre">Nombre completo</label>
+    <input
+      type="text"
+      id="nombre"
+      name="nombre"
+      placeholder="Ej. Natanael Cuello"
+      minlength="3"
+      maxlength="80"
+      aria-describedby="error-nombre"
+      required>
+    <small id="error-nombre" class="mensaje-error" role="alert" aria-live="polite"></small>
+  </div>
 
-        <div class="campo">
-          <label for="mensaje">Mensaje *</label>
-          <textarea
-            id="mensaje"
-            name="mensaje"
-            rows="5"
-            minlength="15"
-            maxlength="600"
-            placeholder="Escribe aquí tu consulta o comentario (mínimo 15 caracteres)..."
-            title="Escribe un mensaje de al menos 15 caracteres."
-            required
-          ></textarea>
-          <small class="ayuda-campo">Obligatorio. Entre 15 y 600 caracteres.</small>
-        </div>
+  <div class="campo-formulario">
+    <label for="telefono">Teléfono</label>
+    <input
+      type="tel"
+      id="telefono"
+      name="telefono"
+      placeholder="Ej. 8093057890 o 809-305-7890"
+      minlength="10"
+      maxlength="16"
+      aria-describedby="error-telefono"
+      required>
+    <small id="error-telefono" class="mensaje-error" role="alert" aria-live="polite"></small>
+  </div>
 
-        <div class="campo">
-          <label>
-            <input type="checkbox" name="confirmacion" required>
-            Confirmo que la información ingresada es correcta para fines de contacto.
-          </label>
-        </div>
+  <div class="campo-formulario">
+    <label for="correo">Correo electrónico</label>
+    <input
+      type="email"
+      id="correo"
+      name="correo"
+      placeholder="Ej. correo@ejemplo.com"
+      minlength="6"
+      maxlength="100"
+      aria-describedby="error-correo"
+      required>
+    <small id="error-correo" class="mensaje-error" role="alert" aria-live="polite"></small>
+  </div>
 
-        <button type="submit" class="btn-principal">Enviar mensaje</button>
-      </form>
+  <div class="campo-formulario">
+    <label for="mensaje">Mensaje</label>
+    <textarea
+      id="mensaje"
+      name="mensaje"
+      rows="5"
+      placeholder="Escribe tu consulta o comentario (mínimo 10 caracteres)..."
+      minlength="10"
+      maxlength="1000"
+      aria-describedby="error-mensaje"
+      required></textarea>
+    <small id="error-mensaje" class="mensaje-error" role="alert" aria-live="polite"></small>
+  </div>
+
+  <button type="submit" class="btn-enviar">Enviar mensaje</button>
+  <p id="estado-formulario" class="estado-formulario" aria-live="polite"></p>
+</form>
     </section>
   </main>
 
   <footer>
     <p>Proyecto Final — Diseño de Páginas y Aplicaciones Web I | UCATEBA</p>
   </footer>
+
+  <script>
+    (function configurarValidacionFormulario() {
+      const form = document.querySelector(".formulario-contacto");
+      const estadoForm = document.getElementById("estado-formulario");
+
+      const nombreInput = document.getElementById("nombre");
+      const telefonoInput = document.getElementById("telefono");
+      const correoInput = document.getElementById("correo");
+      const mensajeInput = document.getElementById("mensaje");
+
+      const errorNombre = document.getElementById("error-nombre");
+      const errorTelefono = document.getElementById("error-telefono");
+      const errorCorreo = document.getElementById("error-correo");
+      const errorMensaje = document.getElementById("error-mensaje");
+
+      if (!form) return;
+
+      const patronNombre = /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ\s.'-]+$/;
+      const patronCaracteresTelefono = /^[0-9+\-\s()]+$/;
+      const patronCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      const patronCaracteresMensaje = /^[A-Za-z0-9ÁÉÍÓÚÜÑáéíóúüñ\s.,;:¿?¡!()\-'"/@%$#&*+=\r\n]+$/;
+
+      const establecerEstadoCampo = (input, errorEl, mensaje) => {
+        input.setCustomValidity(mensaje);
+        if (mensaje) {
+          errorEl.textContent = mensaje;
+          errorEl.classList.add("visible");
+          input.classList.add("input-invalido");
+          return false;
+        } else {
+          errorEl.textContent = "";
+          errorEl.classList.remove("visible");
+          input.classList.remove("input-invalido");
+          return true;
+        }
+      };
+
+      const validarNombre = () => {
+        const valor = nombreInput.value.trim();
+        let mensaje = "";
+
+        if (valor === "") {
+          mensaje = "Debes ingresar tu nombre completo.";
+        } else if (!patronNombre.test(valor)) {
+          mensaje = "Carácter no válido en el nombre. Usa solo letras y espacios.";
+        } else if (valor.length < 3) {
+          mensaje = `El nombre debe tener al menos 3 caracteres (actualmente tiene ${valor.length}).`;
+        }
+
+        return establecerEstadoCampo(nombreInput, errorNombre, mensaje);
+      };
+
+      const validarTelefono = () => {
+        const valor = telefonoInput.value.trim();
+        const soloDigitos = valor.replace(/\D/g, "");
+        let mensaje = "";
+
+        if (valor === "") {
+          mensaje = "Debes ingresar un número de teléfono.";
+        } else if (!patronCaracteresTelefono.test(valor)) {
+          mensaje = "Carácter no válido en el teléfono. Usa solo números, espacios, guiones (-), paréntesis o (+).";
+        } else if (soloDigitos.length < 10) {
+          mensaje = `El teléfono debe tener al menos 10 dígitos (actualmente tiene ${soloDigitos.length}).`;
+        }
+
+        return establecerEstadoCampo(telefonoInput, errorTelefono, mensaje);
+      };
+
+      const validarCorreo = () => {
+        const valor = correoInput.value.trim();
+        let mensaje = "";
+
+        if (valor === "") {
+          mensaje = "Debes ingresar un correo electrónico.";
+        } else if (/\s/.test(valor)) {
+          mensaje = "Carácter no válido: el correo electrónico no puede contener espacios.";
+        } else if (valor.length < 6) {
+          mensaje = `El correo debe tener al menos 6 caracteres (actualmente tiene ${valor.length}).`;
+        } else if (!patronCorreo.test(valor)) {
+          mensaje = "Formato de correo no válido (ejemplo: usuario@dominio.com).";
+        }
+
+        return establecerEstadoCampo(correoInput, errorCorreo, mensaje);
+      };
+
+      const validarMensaje = () => {
+        const valor = mensajeInput.value.trim();
+        let mensaje = "";
+
+        if (valor === "") {
+          mensaje = "Debes escribir un mensaje.";
+        } else if (!patronCaracteresMensaje.test(valor)) {
+          mensaje = "El mensaje contiene caracteres no permitidos.";
+        } else if (valor.length < 10) {
+          mensaje = `El mensaje debe tener al menos 10 caracteres (actualmente tiene ${valor.length}).`;
+        }
+
+        return establecerEstadoCampo(mensajeInput, errorMensaje, mensaje);
+      };
+
+      const campos = [
+        { input: nombreInput, validar: validarNombre },
+        { input: telefonoInput, validar: validarTelefono },
+        { input: correoInput, validar: validarCorreo },
+        { input: mensajeInput, validar: validarMensaje }
+      ];
+
+      campos.forEach(({ input, validar }) => {
+        input.addEventListener("input", () => {
+          if (estadoForm) {
+            estadoForm.textContent = "";
+            estadoForm.classList.remove("visible");
+          }
+          validar();
+        });
+        input.addEventListener("blur", validar);
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        let primerInvalido = null;
+        const resultados = campos.map(({ input, validar }) => {
+          const ok = validar();
+          if (!ok && !primerInvalido) {
+            primerInvalido = input;
+          }
+          return ok;
+        });
+
+        const todoValido = resultados.every(Boolean);
+
+        if (!todoValido) {
+          if (estadoForm) {
+            estadoForm.textContent = "";
+            estadoForm.classList.remove("visible");
+          }
+          if (primerInvalido) primerInvalido.focus();
+          return;
+        }
+
+        if (estadoForm) {
+          estadoForm.textContent = "Formulario validado correctamente. Gracias por tu mensaje.";
+          estadoForm.classList.add("visible");
+        }
+        form.reset();
+      });
+    })();
+  </script>
+
 </body>
 </html>

@@ -26,16 +26,13 @@
     <section class="hero" aria-labelledby="titulo-catalogo">
       <h1 id="titulo-catalogo">Catálogo de Escenarios Salariales en RD</h1>
       <p>
-        Catálogo de 6 escenarios estructurado en <strong>datos.xml</strong>, validado mediante <strong>catalogo.dtd</strong> y transformado con <strong>catalogo.xsl</strong>.
+       
       </p>
 
       <div id="catalogo-contenedor" class="visor-xml" aria-live="polite">
         <p>Cargando escenarios salariales...</p>
       </div>
 
-      <p class="nota-aviso">
-        Puedes revisar los archivos fuente directamente en <a href="datos.xml">datos.xml</a>, <a href="catalogo.xsl">catalogo.xsl</a> y <a href="catalogo.dtd">catalogo.dtd</a>.
-      </p>
     </section>
   </main>
 
@@ -43,19 +40,73 @@
     <p>Proyecto Final — Diseño de Páginas y Aplicaciones Web I | UCATEBA</p>
   </footer>
 
+  <script id="datos-xml-respaldo" type="application/xml">
+<?xml version="1.0" encoding="UTF-8"?>
+<catalogo>
+  <escenario id="E01">
+    <titulo>Primer Empleo Formal</titulo>
+    <categoria>Entrada al mercado laboral</categoria>
+    <salarioReferencial>RD$ 20,000.00</salarioReferencial>
+    <resumen>Escenario base para quien inicia su primer contrato formal y recibe sus primeros descuentos de seguridad social.</resumen>
+    <impacto>Permite anticipar el neto mensual antes de comprometer gastos fijos.</impacto>
+  </escenario>
+
+  <escenario id="E02">
+    <titulo>Salario Operativo o Comercio</titulo>
+    <categoria>Sector servicios y tiendas</categoria>
+    <salarioReferencial>RD$ 25,000.00</salarioReferencial>
+    <resumen>Referencia común en puestos de atención, ventas y apoyo operativo con aportes estándar de AFP y ARS.</resumen>
+    <impacto>Facilita calcular cuánto queda disponible para transporte, comida y ahorro.</impacto>
+  </escenario>
+
+  <escenario id="E03">
+    <titulo>Perfil Técnico Intermedio</titulo>
+    <categoria>Soporte, administración y técnicos</categoria>
+    <salarioReferencial>RD$ 35,000.00</salarioReferencial>
+    <resumen>Escenario habitual para roles técnicos o administrativos con deducciones proporcionales de seguridad social.</resumen>
+    <impacto>Ayuda a presupuestar metas mensuales y fondos de emergencia.</impacto>
+  </escenario>
+
+  <escenario id="E04">
+    <titulo>Perfil Especializado o Supervisión</titulo>
+    <categoria>Coordinación y áreas especializadas</categoria>
+    <salarioReferencial>RD$ 50,000.00</salarioReferencial>
+    <resumen>Muestra el comportamiento de los aportes de AFP y ARS en niveles de mayor responsabilidad salarial.</resumen>
+    <impacto>Sirve como guía inicial para comparar ofertas de empleo en el país.</impacto>
+  </escenario>
+
+  <escenario id="E05">
+    <titulo>Pago Quincenal Estimado</titulo>
+    <categoria>Frecuencia de nómina</categoria>
+    <salarioReferencial>RD$ 17,500.00 por quincena</salarioReferencial>
+    <resumen>Representa la división quincenal de un salario mensual de RD$ 35,000.00 para organizar pagos por fecha.</resumen>
+    <impacto>Evita confusiones al planificar cuotas o pagos que caen a mitad o fin de mes.</impacto>
+  </escenario>
+
+  <escenario id="E06">
+    <titulo>Salario Profesional Avanzado</titulo>
+    <categoria>Especialistas y mandos medios</categoria>
+    <salarioReferencial>RD$ 75,000.00</salarioReferencial>
+    <resumen>Escenario de referencia para perfiles con mayor experiencia, manteniendo el foco educativo sobre AFP y ARS.</resumen>
+    <impacto>Orienta sobre la diferencia entre ingreso bruto acordado y recepción neta estimada.</impacto>
+  </escenario>
+</catalogo>
+  </script>
+
   <script>
     (async function cargarCatalogoXML() {
       const contenedor = document.getElementById("catalogo-contenedor");
+      const parser = new DOMParser();
 
       const obtenerTexto = (nodo, etiqueta) => {
         const el = nodo.querySelector(etiqueta);
         return el ? el.textContent.trim() : "";
       };
 
-      const renderizarFallbackXML = (xmlDoc) => {
+      const renderizarTarjetas = (xmlDoc) => {
         const escenarios = Array.from(xmlDoc.querySelectorAll("escenario"));
         if (!escenarios.length) {
-          contenedor.innerHTML = "<p>No se encontraron escenarios en datos.xml.</p>";
+          contenedor.innerHTML = "<p>No se encontraron escenarios en el catálogo.</p>";
           return;
         }
 
@@ -73,13 +124,17 @@
       };
 
       try {
+        if (window.location.protocol === "file:") {
+          throw new Error("Modo local file://");
+        }
+
         const [xmlRes, xslRes] = await Promise.all([
           fetch("datos.xml"),
           fetch("catalogo.xsl")
         ]);
 
         if (!xmlRes.ok || !xslRes.ok) {
-          throw new Error("No se pudieron cargar datos.xml o catalogo.xsl");
+          throw new Error("Error cargando archivos externos");
         }
 
         const [xmlTexto, xslTexto] = await Promise.all([
@@ -87,7 +142,6 @@
           xslRes.text()
         ]);
 
-        const parser = new DOMParser();
         const xmlDoc = parser.parseFromString(xmlTexto, "application/xml");
         const xslDoc = parser.parseFromString(xslTexto, "application/xml");
 
@@ -103,13 +157,15 @@
           }
         }
 
-        renderizarFallbackXML(xmlDoc);
+        renderizarTarjetas(xmlDoc);
       } catch (error) {
-        contenedor.innerHTML = `
-          <p class="nota-aviso">
-            No fue posible cargar el catálogo automáticamente. Abre el proyecto en un servidor local o en GitHub Pages, o consulta <a href="datos.xml">datos.xml</a>.
-          </p>
-        `;
+        const respaldoEl = document.getElementById("datos-xml-respaldo");
+        if (respaldoEl) {
+          const xmlRespaldoDoc = parser.parseFromString(respaldoEl.textContent.trim(), "application/xml");
+          renderizarTarjetas(xmlRespaldoDoc);
+        } else {
+          contenedor.innerHTML = "<p class=\"nota-aviso\">No se pudo cargar el catálogo.</p>";
+        }
       }
     })();
   </script>
