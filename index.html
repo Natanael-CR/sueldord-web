@@ -52,16 +52,16 @@
       <!-- Formulario de cálculo automático -->
       <form id="form-sueldo" class="formulario-contacto" novalidate>
         <div class="campo">
-          <label for="salario-bruto">Salario bruto mensual (RD$)</label>
-          <input
-            type="number"
-            id="salario-bruto"
-            name="salarioBruto"
-            min="0"
-            step="0.01"
-            placeholder="Ej. 35000"
-            required
-          >
+          <label for="salario">Salario bruto mensual (RD$)</label>
+         <input
+          type="text"
+          id="salario"
+          name="salario"
+          inputmode="numeric"
+          autocomplete="off"
+          placeholder="Ej. 35,000.00"
+          required
+        >
           <small id="mensaje-error" class="ayuda-campo" aria-live="polite"></small>
         </div>
 

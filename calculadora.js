@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", function () {
-  const inputSalario = document.getElementById("salario-bruto");
+  const inputSalario = document.getElementById("salario") || document.getElementById("salario-bruto");
   const formSueldo = document.getElementById("form-sueldo");
   const mensajeError = document.getElementById("mensaje-error");
 
@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const anualPorcentaje = document.getElementById("anual-porcentaje");
 
   if (!inputSalario || !formSueldo) {
-    console.error("No se encontraron #salario-bruto o #form-sueldo en el DOM.");
+    console.error("No se encontraron #salario/#salario-bruto o #form-sueldo en el DOM.");
     return;
   }
 
@@ -43,6 +43,28 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
+  function formatearDesdeDigitos(rawValue) {
+    const digitos = String(rawValue || "").replace(/\D/g, "").replace(/^0+(?=\d)/, "");
+    if (digitos === "") {
+      return { texto: "", valor: NaN };
+    }
+    const valorNumerico = Number(digitos) / 100;
+    const textoFormateado = valorNumerico.toLocaleString("en-US", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+    return { texto: textoFormateado, valor: valorNumerico };
+  }
+
+  function formatearDesdeMontoPesos(montoPesos) {
+    const num = Number(montoPesos);
+    if (!Number.isFinite(num) || num < 0) {
+      return { texto: "", valor: NaN };
+    }
+    const centavosEnteros = String(Math.round(num * 100));
+    return formatearDesdeDigitos(centavosEnteros);
+  }
+
   function resetearResultados() {
     const ceroMonto = formatearRD(0);
     const ceroPct = formatearPorcentaje(0);
@@ -65,14 +87,15 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function actualizarCalculo() {
-    const texto = inputSalario.value.trim();
+    const formateado = formatearDesdeDigitos(inputSalario.value);
+    inputSalario.value = formateado.texto;
 
-    if (texto === "") {
+    if (formateado.texto === "") {
       resetearResultados();
       return;
     }
 
-    const bruto = Number(texto);
+    const bruto = formateado.valor;
 
     if (!Number.isFinite(bruto) || bruto < 0) {
       resetearResultados();
@@ -123,7 +146,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const monto = Number(limpio);
 
     if (limpio !== "" && Number.isFinite(monto) && monto >= 0) {
-      inputSalario.value = String(monto);
+      const formateado = formatearDesdeMontoPesos(monto);
+      inputSalario.value = formateado.texto;
       actualizarCalculo();
     } else {
       resetearResultados();
