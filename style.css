@@ -768,3 +768,70 @@ body.tema-oscuro footer,
 body.tema-oscuro footer p {
   color: #ffffff !important;
 }
+
+/* =========================================
+   SEPARACIÓN VISUAL CLARA EN MODO OSCURO
+   ========================================= */
+body.tema-oscuro {
+  background-color: #0b1120 !important;
+  color: #f1f5f9 !important;
+}
+
+/* Contenedor principal (hero / visor) */
+body.tema-oscuro .hero,
+body.tema-oscuro .visor-xml {
+  background-color: #111827 !important;
+  border: 1px solid #334155 !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+}
+
+/* Tarjetas y bloques internos */
+body.tema-oscuro .caja-info,
+body.tema-oscuro .tarjeta-rango,
+body.tema-oscuro .info-contacto,
+body.tema-oscuro .formulario-contacto {
+  background-color: #1e293b !important;
+  border: 1px solid #475569 !important;
+  border-left: 4px solid #14b8a6 !important;
+}
+
+/* Caja de aviso / última actualización bien separada */
+body.tema-oscuro .nota-aviso {
+  background-color: #0f172a !important;
+  border: 1px solid #334155 !important;
+  border-radius: 8px;
+  padding: 0.75rem 1rem !important;
+  color: #cbd5e1 !important;
+}
+
+/* =========================================
+   TABLAS EN MODO OSCURO (ENCABEZADO Y FILAS)
+   ========================================= */
+body.tema-oscuro table {
+  background-color: #1e293b !important;
+  border-color: #475569 !important;
+}
+
+body.tema-oscuro thead,
+body.tema-oscuro thead th {
+  background-color: #091526 !important;
+  color: #f8fafc !important;
+  border-bottom: 2px solid #14b8a6 !important;
+}
+
+body.tema-oscuro tbody tr {
+  background-color: #1e293b !important;
+  border-bottom: 1px solid #334155 !important;
+}
+
+body.tema-oscuro tbody tr:nth-child(even) {
+  background-color: #162032 !important;
+}
+
+body.tema-oscuro tbody tr:hover {
+  background-color: #26354d !important;
+}
+
+body.tema-oscuro td {
+  color: #e2e8f0 !important;
+}
