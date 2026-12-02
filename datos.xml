@@ -3,7 +3,8 @@
 <!DOCTYPE catalogo SYSTEM "catalogo.dtd">
 <catalogo>
   <escenario id="E01" salario-base="20000">
-    <titulo>Primer Empleo Formal</titulo>
+    <imagen>img/escenario-1.jpg</imagen>
+    <titulo>💼 Primer Empleo Formal</titulo>
     <categoria>Entrada al mercado laboral</categoria>
     <salarioReferencial>RD$ 20,000.00 / mes (RD$ 240,000.00 / año)</salarioReferencial>
     <resumen>Escenario base para quien inicia su primer contrato formal y recibe sus primeros descuentos de seguridad social, con proyección anual estimada de RD$ 225,816.00 netos.</resumen>
@@ -11,7 +12,8 @@
   </escenario>
 
   <escenario id="E02" salario-base="25000">
-    <titulo>Salario Operativo o Comercio</titulo>
+    <imagen>img/escenario-2.jpg</imagen>
+    <titulo>💰 Salario Operativo o Comercio</titulo>
     <categoria>Sector servicios y tiendas</categoria>
     <salarioReferencial>RD$ 25,000.00 / mes (RD$ 300,000.00 / año)</salarioReferencial>
     <resumen>Referencia común en puestos de atención, ventas y apoyo operativo con aportes estándar de AFP y ARS, equivalente a RD$ 282,270.00 netos anuales estimados.</resumen>
@@ -19,7 +21,8 @@
   </escenario>
 
   <escenario id="E03" salario-base="35000">
-    <titulo>Perfil Técnico Intermedio</titulo>
+    <imagen>img/escenario-3.jpg</imagen>
+    <titulo>🛠️ Perfil Técnico Intermedio</titulo>
     <categoria>Soporte, administración y técnicos</categoria>
     <salarioReferencial>RD$ 35,000.00 / mes (RD$ 420,000.00 / año)</salarioReferencial>
     <resumen>Escenario habitual para roles técnicos o administrativos con deducciones proporcionales de seguridad social y proyección neta anual de RD$ 395,178.00.</resumen>
@@ -27,7 +30,8 @@
   </escenario>
 
   <escenario id="E04" salario-base="50000">
-    <titulo>Perfil Especializado o Supervisión</titulo>
+    <imagen>img/escenario-4.jpg</imagen>
+    <titulo>🧐 Perfil Especializado o Supervisión</titulo>
     <categoria>Coordinación y áreas especializadas</categoria>
     <salarioReferencial>RD$ 50,000.00 / mes (RD$ 600,000.00 / año)</salarioReferencial>
     <resumen>Muestra el comportamiento de los aportes de AFP y ARS en niveles de mayor responsabilidad salarial, con neto anual estimado de RD$ 564,540.00.</resumen>
@@ -35,7 +39,8 @@
   </escenario>
 
   <escenario id="E05" salario-base="35000">
-    <titulo>Pago Quincenal Estimado</titulo>
+    <imagen>img/escenario-5.jpg</imagen>
+    <titulo>📅 Pago Quincenal Estimado</titulo>
     <categoria>Frecuencia de nómina</categoria>
     <salarioReferencial>RD$ 17,500.00 por quincena (base RD$ 35,000.00 / mes)</salarioReferencial>
     <resumen>Representa la división quincenal de un salario mensual de RD$ 35,000.00 (RD$ 420,000.00 brutos anuales) para organizar pagos por fecha.</resumen>
@@ -43,7 +48,8 @@
   </escenario>
 
   <escenario id="E06" salario-base="75000">
-    <titulo>Salario Profesional Avanzado</titulo>
+    <imagen>img/escenario-6.png</imagen>
+    <titulo>🚀 Salario Profesional Avanzado</titulo>
     <categoria>Especialistas y mandos medios</categoria>
     <salarioReferencial>RD$ 75,000.00 / mes (RD$ 900,000.00 / año)</salarioReferencial>
     <resumen>Escenario de referencia para perfiles con mayor experiencia, manteniendo el foco educativo sobre AFP y ARS, con neto anual estimado de RD$ 846,810.00.</resumen>
@@ -51,7 +57,8 @@
   </escenario>
 
   <escenario id="E07" salario-base="100000">
-    <titulo>Perfil Senior o Especialista</titulo>
+    <imagen>img/escenario-7.png</imagen>
+    <titulo>🧑‍💼 Perfil Senior o Especialista</titulo>
     <categoria>Jefatura o perfil senior</categoria>
     <salarioReferencial>RD$ 100,000.00 / mes (RD$ 1,200,000.00 / año)</salarioReferencial>
     <resumen>Escenario de mayor responsabilidad técnica o de gestión en la tabla comparativa, con deducciones anuales estimadas de RD$ 70,920.00 y neto anual de RD$ 1,129,080.00.</resumen>
@@ -59,10 +66,20 @@
   </escenario>
 
   <escenario id="E08" salario-base="150000">
-    <titulo>Perfil Gerencial o Alta Especialización</titulo>
+    <imagen>img/escenario-8.jpg</imagen>
+    <titulo>🏆 Perfil Gerencial o Alta Especialización</titulo>
     <categoria>Gerencia o alta especialización</categoria>
     <salarioReferencial>RD$ 150,000.00 / mes (RD$ 1,800,000.00 / año)</salarioReferencial>
     <resumen>Escenario superior de referencia en la tabla comparativa, con proyección neta anual estimada de RD$ 1,693,620.00 bajo tasas fijas referenciales.</resumen>
     <impacto>Ilustra el techo de la escala comparativa y recuerda que los cálculos son orientativos sin topes ni retenciones adicionales.</impacto>
+  </escenario>
+
+  <escenario id="E09" salario-base="200000">
+    <imagen>img/escenario-9.jpg</imagen>
+    <titulo>♟️ Dirección Ejecutiva o Alta Consultoría</titulo>
+    <categoria>Alta dirección y consultoría estratégica</categoria>
+    <salarioReferencial>RD$ 200,000.00 / mes (RD$ 2,400,000.00 / año)</salarioReferencial>
+    <resumen>Escenario de referencia para cargos directivos o consultoría de alto nivel en la escala comparativa, con proyección neta anual estimada de RD$ 2,258,160.00 bajo tasas fijas referenciales.</resumen>
+    <impacto>Completa la escala de ejemplo para comparar saltos de ingreso y reforzar que los montos son orientativos y no consideran topes ni retenciones adicionales.</impacto>
   </escenario>
 </catalogo>

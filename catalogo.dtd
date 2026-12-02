@@ -1,8 +1,9 @@
 <!ELEMENT catalogo (escenario+)>
-<!ELEMENT escenario (titulo, categoria, salarioReferencial, resumen, impacto)>
+<!ELEMENT escenario (imagen, titulo, categoria, salarioReferencial, resumen, impacto)>
 <!ATTLIST escenario
   id ID #REQUIRED
   salario-base CDATA #REQUIRED>
+<!ELEMENT imagen (#PCDATA)>
 <!ELEMENT titulo (#PCDATA)>
 <!ELEMENT categoria (#PCDATA)>
 <!ELEMENT salarioReferencial (#PCDATA)>
